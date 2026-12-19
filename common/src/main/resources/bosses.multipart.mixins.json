@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.barribob.boss.multipart.mixin.common",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "InvokerArrayVoxelShape",
+    "MixinBox",
+    "MixinEntity",
+    "MixinProjectileEntity",
+    "MixinVoxelShape",
+    "MixinVoxelShapes"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

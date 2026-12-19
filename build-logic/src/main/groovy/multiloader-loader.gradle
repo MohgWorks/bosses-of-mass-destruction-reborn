@@ -1,0 +1,22 @@
+plugins {
+    id 'multiloader-common'
+}
+
+configurations {
+    commonResources {
+        canBeResolved = true
+    }
+}
+
+// Common code is compiled again by each loader so the jar holds one copy of everything.
+sourceSets.main.java.srcDir(project(':common').file('src/main/java'))
+sourceSets.main.kotlin.srcDir(project(':common').file('src/main/kotlin'))
+
+dependencies {
+    commonResources(project(path: ':common', configuration: 'commonResources'))
+}
+
+processResources {
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources)
+}

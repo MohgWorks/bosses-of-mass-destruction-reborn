@@ -1,0 +1,43 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "Barribob",
+        "MohgWorks"
+    ],
+    "contributors": [],
+    "contact": {
+        "sources": "https://github.com/MohgWorks/bosses-of-mass-destruction-reborn",
+        "issues": "https://github.com/MohgWorks/bosses-of-mass-destruction-reborn/issues"
+    },
+    "license": "${license}",
+    "icon": "${mod_id}.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "net.barribob.boss.fabric.BossFabric"
+        ],
+        "client": [
+            "net.barribob.boss.fabric.BossFabricClient"
+        ],
+        "modmenu": [
+            "net.barribob.boss.fabric.ModMenuIntegration"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric-api": "*",
+        "fabric-language-kotlin": "*",
+        "geckolib": "*",
+        "cloth-config": "*",
+        "minecraft": ">=26.4 <26.5",
+        "java": ">=${java_version}"
+    },
+    "mixins": [
+        "bosses.mixins.json",
+        "bosses.multipart.mixins.json"
+    ]
+}
