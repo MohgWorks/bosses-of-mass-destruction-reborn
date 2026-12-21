@@ -11,6 +11,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      modrinth_only:
+        description: Skip CurseForge (upload to Modrinth only)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,8 +43,8 @@ jobs:
         with:
           modrinth-id: ${{ vars.MODRINTH_ID || '4jrvy86t' }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          curseforge-id: ${{ vars.CURSEFORGE_ID || '1887303' }}
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          curseforge-id: ${{ !inputs.modrinth_only && (vars.CURSEFORGE_ID || '1887303') || '' }}
+          curseforge-token: ${{ !inputs.modrinth_only && secrets.CURSEFORGE_TOKEN || '' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: fabric/build/libs/!(*-sources|*-javadoc).jar
           name: Bosses of Mass Destruction Reborn ${{ steps.version.outputs.mod }} (Fabric)
@@ -63,8 +68,8 @@ jobs:
         with:
           modrinth-id: ${{ vars.MODRINTH_ID || '4jrvy86t' }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          curseforge-id: ${{ vars.CURSEFORGE_ID || '1887303' }}
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          curseforge-id: ${{ !inputs.modrinth_only && (vars.CURSEFORGE_ID || '1887303') || '' }}
+          curseforge-token: ${{ !inputs.modrinth_only && secrets.CURSEFORGE_TOKEN || '' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: neoforge/build/libs/!(*-sources|*-javadoc).jar
           name: Bosses of Mass Destruction Reborn ${{ steps.version.outputs.mod }} (NeoForge)
