@@ -46,7 +46,9 @@ class CodeStructurePiece : StructurePiece, IStructurePiece {
     }
 
     override fun addBlock(world: WorldGenLevel, block: BlockState, pos: BlockPos, box: BoundingBox) {
-        super.placeBlock(world, block, pos.x, pos.y, pos.z, box)
+        // pos is already a world position. StructurePiece.placeBlock would shift it again by the
+        // piece's NORTH orientation (minX + x, maxZ - z), which put every block outside the chunk.
+        if (box.isInside(pos)) world.setBlock(pos, block, 2)
     }
 
     override fun getRotation(): Rotation = Rotation.NONE

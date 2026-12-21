@@ -1,3 +1,8 @@
+## 2.0.1+26.4
+
+- Fixed the Void Blossom cavern not generating. Its blocks were placed at shifted positions outside the chunk, so the cavern, its crystal spikes and the boss summon block never appeared.
+- Fixed the cavern reading terrain outside the chunk it was generating. On 26.4 this logged an "unsafe terrain read during worldgen" error for every block (hundreds of MB of log) and slowed world generation near the structure.
+
 ## 2.0.0+26.4
 
 First release of the 26.4 port of Barribob's Bosses of Mass Destruction (last version 1.10.2 for 1.21.1).

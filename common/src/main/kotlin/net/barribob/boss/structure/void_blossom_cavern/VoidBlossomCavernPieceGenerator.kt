@@ -161,7 +161,9 @@ class VoidBlossomCavernPieceGenerator : IPieceGenerator {
         blockState: BlockState,
         caveDecorators: List<ICaveDecorator>
     ) {
-        if (predicate()) structurePiece.addBlock(world, blockState, samplePos, boundingBox)
+        // Only read terrain inside the chunk being generated. Reading outside it makes 26.4 log
+        // "unsafe terrain read during worldgen" for every block, which floods the log and lags worldgen.
+        if (boundingBox.isInside(samplePos) && predicate()) structurePiece.addBlock(world, blockState, samplePos, boundingBox)
 
         for (decorator in caveDecorators) {
             decorator.onBlockPlaced(samplePos.immutable(), blockState.block)
